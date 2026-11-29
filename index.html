@@ -63,7 +63,7 @@
         }
 
         .logo span {
-            color: #9a4ccf ;
+            color: #9a4ccf;
         }
 
         .nav-links {
@@ -100,7 +100,7 @@
         }
 
         .section-title span {
-            color: #9a4ccf ;
+            color: #9a4ccf;
         }
 
         /* ---------- HERO ---------- */
@@ -125,7 +125,7 @@
         }
 
         .hero h1 span {
-            color: #9a4ccf ;
+            color: #9a4ccf;
         }
 
         .hero p {
@@ -147,7 +147,7 @@
 
             border-radius: 8px;
 
-            background: #341539 ;
+            background: #341539;
             color: white;
 
             transition: 0.2s;
@@ -200,15 +200,24 @@
 
             border: 1px solid #272b35;
             border-radius: 12px;
+            overflow: hidden;
 
-            padding: 25px;
+            display: flex;
+            flex-direction: column;
 
             transition: 0.2s;
         }
 
         .project:hover {
             transform: translateY(-5px);
-            border-color: #9a4ccf ;
+            border-color: #9a4ccf;
+        }
+
+        .project-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
         .project h3 {
@@ -220,9 +229,87 @@
             margin-bottom: 20px;
         }
 
-        .project a {
+        .project-body a {
             color: #8179ff;
             font-weight: bold;
+            margin-top: auto;
+        }
+
+        /* ---------- MEDIA (video / image preview) ---------- */
+
+        .media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #0e0f14;
+            overflow: hidden;
+            border-bottom: 1px solid #272b35;
+        }
+
+        .media img,
+        .media iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            object-fit: cover;
+        }
+
+        .media[data-yt] {
+            cursor: pointer;
+        }
+
+        .media[data-yt] img {
+            transition: transform 0.3s, filter 0.3s;
+        }
+
+        .media[data-yt]:hover img {
+            transform: scale(1.04);
+            filter: brightness(0.8);
+        }
+
+        .play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 64px;
+            height: 44px;
+            transform: translate(-50%, -50%);
+            border: 0;
+            border-radius: 12px;
+            background: rgba(154, 76, 207, 0.92);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .play::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-35%, -50%);
+            border-style: solid;
+            border-width: 9px 0 9px 15px;
+            border-color: transparent transparent transparent #fff;
+        }
+
+        .media:hover .play {
+            background: #b765e8;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .media-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            color: #777d89;
+            font-size: 0.9rem;
+            background: linear-gradient(135deg, #1b1e27, #261a2c);
         }
 
         /* ---------- SKILLS ---------- */
@@ -274,6 +361,12 @@
         }
 
         /* ---------- MOBILE ---------- */
+
+        @media (max-width: 1000px) {
+            .projects {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
         @media (max-width: 800px) {
 
@@ -405,6 +498,12 @@
 
 
     <!-- GAME PROJECTS -->
+    <!--
+        HOW THE PREVIEWS WORK
+        - YouTube video:  <div class="media" data-yt="VIDEO_ID" data-title="..."></div>
+        - Image / site:   <div class="media" data-img="https://link-to-image.png" data-title="..."></div>
+        - Nothing yet:    <div class="media"></div>  (shows a "coming soon" box)
+    -->
 
     <section id="projects">
 
@@ -417,109 +516,100 @@
             <div class="projects">
 
                 <div class="project">
-
-                    <h3>Kodama</h3>
-
-                    <p>
-                        A whimsical hybrid 3D/2D game.
-                        Platformer created with Unreal Engine (C++).
-                    </p>
-
-                    <a href="https://www.youtube.com/watch?v=jQuXqIH3Ny4"
-                       target="_blank">
-                        View Project →
-                    </a>
-
+                    <div class="media" data-yt="jQuXqIH3Ny4" data-title="Kodama"></div>
+                    <div class="project-body">
+                        <h3>Kodama</h3>
+                        <p>
+                            A whimsical hybrid 3D/2D game.
+                            Platformer created with Unreal Engine (C++).
+                        </p>
+                        <a href="https://www.youtube.com/watch?v=jQuXqIH3Ny4" target="_blank" rel="noopener">
+                            View Project →
+                        </a>
+                    </div>
                 </div>
 
 
                 <div class="project">
-
-                    <h3>Regeneration</h3>
-
-                    <p>
-                        2D Platformer with boss fight minigame.
-                        Application created in Unreal Engine (C++).
-                    </p>
-
-                    <a href="https://youtu.be/MaG3widz5NA"
-                       target="_blank">
-                        View Project →
-                    </a>
-
+                    <div class="media" data-yt="MaG3widz5NA" data-title="Regeneration"></div>
+                    <div class="project-body">
+                        <h3>Regeneration</h3>
+                        <p>
+                            2D Platformer with boss fight minigame.
+                            Application created in Unreal Engine (C++).
+                        </p>
+                        <a href="https://youtu.be/MaG3widz5NA" target="_blank" rel="noopener">
+                            View Project →
+                        </a>
+                    </div>
                 </div>
 
 
                 <div class="project">
-
-                    <h3>Password Script Hub</h3>
-
-                    <p>
-                        Application that generates and cypher shifts passwords.
-                        Coded in Unity (C#).
-                    </p>
-
-                    <a href="https://github.com/nebb-sys/10-pieces"
-                       target="_blank">
-                        View Project →
-                    </a>
-
+                    <!-- No video, so this shows a preview image of the GitHub repo -->
+                    <div class="media"
+                         data-img="https://opengraph.githubassets.com/1/nebb-sys/10-pieces"
+                         data-title="Password Script Hub"></div>
+                    <div class="project-body">
+                        <h3>Password Script Hub</h3>
+                        <p>
+                            Application that generates and cypher shifts passwords.
+                            Coded in Unity (C#).
+                        </p>
+                        <a href="https://github.com/nebb-sys/10-pieces" target="_blank" rel="noopener">
+                            View Project →
+                        </a>
+                    </div>
                 </div>
 
                 <div class="project">
-
-                    <h3>Tiny Bunker</h3>
-
-                    <p>
-                        A project in Unreal Engine where we are given
-                        a certain amount of space to represent a certain theme,
-                        for this project I was able to get MikeJ from 
-                        running with scissors to give me the go-ahead to use 
-                        POSTAL assets in my project.
-                    </p>
-
-                    <a href="https://youtu.be/OTbxBwNoOBc"
-                       target="_blank">
-                        View Project →
-                    </a>
-
+                    <div class="media" data-yt="OTbxBwNoOBc" data-title="Tiny Bunker"></div>
+                    <div class="project-body">
+                        <h3>Tiny Bunker</h3>
+                        <p>
+                            A project in Unreal Engine where we are given
+                            a certain amount of space to represent a certain theme,
+                            for this project I was able to get MikeJ from
+                            running with scissors to give me the go-ahead to use
+                            POSTAL assets in my project.
+                        </p>
+                        <a href="https://youtu.be/OTbxBwNoOBc" target="_blank" rel="noopener">
+                            View Project →
+                        </a>
+                    </div>
                 </div>
 
                 <div class="project">
-
-                    <h3>Covalency</h3>
-
-                    <p>
-                        Another project in Unreal Engine,
-                        where we were instructed to make the base of
-                        what could be an educational, interactive
-                        game in order to help the new students at my college
-                        (Confetti Institute of Creative Media)
-                    </p>
-
-                    <a href="https://youtu.be/MhGlovT19wk"
-                       target="_blank">
-                        View Project →
-                    </a>
-
+                    <div class="media" data-yt="MhGlovT19wk" data-title="Covalency"></div>
+                    <div class="project-body">
+                        <h3>Covalency</h3>
+                        <p>
+                            Another project in Unreal Engine,
+                            where we were instructed to make the base of
+                            what could be an educational, interactive
+                            game in order to help the new students at my college
+                            (Confetti Institute of Creative Media)
+                        </p>
+                        <a href="https://youtu.be/MhGlovT19wk" target="_blank" rel="noopener">
+                            View Project →
+                        </a>
+                    </div>
                 </div>
 
                 <div class="project">
-
-                    <h3>Sycamore Stranger</h3>
-
-                    <p>
-                        Sycamore Stranger is a WIP project.
-                        Psychological horror game, designed to test
-                        your senses and challenge your brain.
-                        Coded in Unreal Engine.
-                    </p>
-
-                    <a href="https://www.youtube.com/watch?v=iwPsRjZ5Vl0"
-                       target="_blank">
-                        View Project →
-                    </a>
-
+                    <div class="media" data-yt="iwPsRjZ5Vl0" data-title="Sycamore Stranger"></div>
+                    <div class="project-body">
+                        <h3>Sycamore Stranger</h3>
+                        <p>
+                            Sycamore Stranger is a WIP project.
+                            Psychological horror game, designed to test
+                            your senses and challenge your brain.
+                            Coded in Unreal Engine.
+                        </p>
+                        <a href="https://www.youtube.com/watch?v=iwPsRjZ5Vl0" target="_blank" rel="noopener">
+                            View Project →
+                        </a>
+                    </div>
                 </div>
 
             </div>
@@ -542,51 +632,47 @@
             <div class="projects">
 
                 <div class="project">
-
-                    <h3>Flesh Meat Lice</h3>
-
-                    <p>
-                        Brutal Slamming Death Metal Band
-                        Formed 2026 in Sheffield
-                    </p>
-
-                    <a href="https://www.youtube.com/watch?v=jQuXqIH3Ny4"
-                       target="_blank">
-                        View Project →
-                    </a>
-
+                    <div class="media" data-yt="jQuXqIH3Ny4" data-title="Flesh Meat Lice"></div>
+                    <div class="project-body">
+                        <h3>Flesh Meat Lice</h3>
+                        <p>
+                            Brutal Slamming Death Metal Band
+                            Formed 2026 in Sheffield
+                        </p>
+                        <a href="https://www.youtube.com/watch?v=jQuXqIH3Ny4" target="_blank" rel="noopener">
+                            View Project →
+                        </a>
+                    </div>
                 </div>
 
 
                 <div class="project">
-
-                    <h3>Solo Projects</h3>
-
-                    <p>
-                        Guitar, Keyboard, Synth, Vocals
-                    </p>
-
-                    <a href="https://youtu.be/MaG3widz5NA"
-                       target="_blank">
-                        View Project →
-                    </a>
-
+                    <div class="media" data-yt="MaG3widz5NA" data-title="Solo Projects"></div>
+                    <div class="project-body">
+                        <h3>Solo Projects</h3>
+                        <p>
+                            Guitar, Keyboard, Synth, Vocals
+                        </p>
+                        <a href="https://youtu.be/MaG3widz5NA" target="_blank" rel="noopener">
+                            View Project →
+                        </a>
+                    </div>
                 </div>
 
 
                 <div class="project">
-
-                    <h3>Covers</h3>
-
-                    <p>
-                        A collection of covers made by me.
-                    </p>
-
-                    <a href="https://github.com/nebb-sys/10-pieces"
-                       target="_blank">
-                        View Project →
-                    </a>
-
+                    <div class="media"
+                         data-img="https://opengraph.githubassets.com/1/nebb-sys/10-pieces"
+                         data-title="Covers"></div>
+                    <div class="project-body">
+                        <h3>Covers</h3>
+                        <p>
+                            A collection of covers made by me.
+                        </p>
+                        <a href="https://github.com/nebb-sys/10-pieces" target="_blank" rel="noopener">
+                            View Project →
+                        </a>
+                    </div>
                 </div>
 
             </div>
@@ -608,53 +694,31 @@
             <div class="projects">
 
                 <div class="project">
-
-                    <h3>Placeholder</h3>
-
-                    <p>
-                        Placeholder
-                    </p>
-
-                    <a href="add url here">
-                        View Project →
-                    </a>
-
+                    <div class="media"></div>
+                    <div class="project-body">
+                        <h3>Placeholder</h3>
+                        <p>Placeholder</p>
+                        <a href="#art">View Project →</a>
+                    </div>
                 </div>
-
-
-            <div class="projects">
 
                 <div class="project">
-
-                    <h3>Placeholder</h3>
-
-                    <p>
-                        Placeholder
-                    </p>
-
-                    <a href="add url here">
-                        View Project →
-                    </a>
-
+                    <div class="media"></div>
+                    <div class="project-body">
+                        <h3>Placeholder</h3>
+                        <p>Placeholder</p>
+                        <a href="#art">View Project →</a>
+                    </div>
                 </div>
-
-
-            <div class="projects">
 
                 <div class="project">
-
-                    <h3>Placeholder</h3>
-
-                    <p>
-                        Placeholder
-                    </p>
-
-                    <a href="add url here">
-                        View Project →
-                    </a>
-
+                    <div class="media"></div>
+                    <div class="project-body">
+                        <h3>Placeholder</h3>
+                        <p>Placeholder</p>
+                        <a href="#art">View Project →</a>
+                    </div>
                 </div>
-
 
             </div>
 
@@ -695,7 +759,6 @@
                 <div class="skill">Object Oriented Programming</div>
                 <div class="skill">Music Creation</div>
                 <div class="skill">Anti-AI</div>
-                
 
             </div>
 
@@ -721,10 +784,7 @@
                     Feel free to contact me.
                 </p>
 
-                <a
-                    href="mailto:1nebbs2@gmail.com"
-                    class="button"
-                >
+                <a href="mailto:1nebbs2@gmail.com" class="button">
                     Email Me
                 </a>
 
@@ -744,6 +804,49 @@
         </p>
 
     </footer>
+
+
+    <!-- MEDIA PREVIEWS -->
+
+    <script>
+        document.querySelectorAll('.media').forEach(function (el) {
+            var title = el.dataset.title || 'Project preview';
+
+            function placeholder(text) {
+                el.innerHTML = '<div class="media-placeholder">' + text + '</div>';
+            }
+
+            // YouTube: show thumbnail + play button, load the player on click
+            if (el.dataset.yt) {
+                var id = el.dataset.yt;
+
+                el.innerHTML =
+                    '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="' + title + ' video thumbnail" loading="lazy">' +
+                    '<button class="play" type="button" aria-label="Play ' + title + '"></button>';
+
+                el.addEventListener('click', function () {
+                    el.innerHTML =
+                        '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" ' +
+                        'title="' + title + '" ' +
+                        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+                        'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+                }, { once: true });
+
+            // Image fallback (no video available)
+            } else if (el.dataset.img) {
+                var img = new Image();
+                img.alt = title + ' preview';
+                img.loading = 'lazy';
+                img.onerror = function () { placeholder('Preview unavailable'); };
+                img.src = el.dataset.img;
+                el.appendChild(img);
+
+            // Nothing yet
+            } else {
+                placeholder('Preview coming soon');
+            }
+        });
+    </script>
 
 </body>
 </html>
