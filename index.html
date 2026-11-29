@@ -4,7 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Henry Barnett | Portfolio</title>
+    <title>Henry Barnett | Games Developer &amp; Musician</title>
+    <meta name="description" content="Portfolio of Henry Barnett: games programmer (Unreal Engine, Unity, C++, C#), musician and designer based in Sheffield.">
+    <link rel="canonical" href="https://nebb-sys.github.io/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🎮</text></svg>">
+
+    <!-- Link preview (shows when you paste the link into email / LinkedIn / Discord) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Henry Barnett | Games Developer &amp; Musician">
+    <meta property="og:description" content="Games, music and art by Henry Barnett. Unreal Engine, Unity, C++ and C#.">
+    <meta property="og:url" content="https://nebb-sys.github.io/">
+    <meta name="theme-color" content="#1c181f">
 
     <style>
         /* ---------- RESET ---------- */
@@ -17,6 +27,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 70px;
         }
 
         body {
@@ -24,12 +35,21 @@
             background: #1c181f;
             color: #f5f5f5;
             line-height: 1.6;
+        }
+
+        h1, h2, h3 {
             font-weight: bold;
         }
 
         a {
             color: inherit;
             text-decoration: none;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #b765e8;
+            outline-offset: 3px;
         }
 
         /* ---------- NAVIGATION ---------- */
@@ -70,6 +90,7 @@
             display: flex;
             gap: 25px;
             list-style: none;
+            font-weight: bold;
         }
 
         .nav-links a {
@@ -95,12 +116,20 @@
 
         .section-title {
             font-size: 2rem;
-            margin-bottom: 40px;
+            margin-bottom: 15px;
             text-align: center;
         }
 
         .section-title span {
             color: #9a4ccf;
+        }
+
+        .section-intro {
+            text-align: center;
+            color: #aeb4c0;
+            font-weight: normal;
+            max-width: 600px;
+            margin: 0 auto 40px;
         }
 
         /* ---------- HERO ---------- */
@@ -118,6 +147,15 @@
             max-width: 800px;
         }
 
+        .hero .eyebrow {
+            color: #9a4ccf;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
         .hero h1 {
             font-size: clamp(2.8rem, 7vw, 5rem);
             line-height: 1.1;
@@ -133,6 +171,7 @@
             color: #aeb4c0;
             max-width: 650px;
             margin-bottom: 30px;
+            font-weight: normal;
         }
 
         .buttons {
@@ -149,6 +188,7 @@
 
             background: #341539;
             color: white;
+            font-weight: bold;
 
             transition: 0.2s;
         }
@@ -175,7 +215,7 @@
 
         .about-content {
             max-width: 750px;
-            margin: auto;
+            margin: 40px auto 0;
 
             text-align: center;
         }
@@ -183,6 +223,7 @@
         .about-content p {
             color: #b9beca;
             margin-bottom: 15px;
+            font-weight: normal;
         }
 
         /* ---------- PROJECTS ---------- */
@@ -227,12 +268,50 @@
         .project p {
             color: #aeb4c0;
             margin-bottom: 20px;
+            font-weight: normal;
         }
 
         .project-body a {
             color: #8179ff;
             font-weight: bold;
             margin-top: auto;
+        }
+
+        /* tech tags on project cards */
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: #261a2c;
+            border: 1px solid #3a2644;
+            color: #d3b3ec;
+        }
+
+        .tag.wip {
+            background: transparent;
+            border-style: dashed;
+            color: #aeb4c0;
+        }
+
+        /* "coming soon" badge on text-only cards */
+
+        .badge {
+            display: inline-block;
+            align-self: flex-start;
+            margin-top: auto;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 12px;
+            border: 1px dashed #4a3355;
+            color: #b9a0cc;
         }
 
         /* ---------- MEDIA (video / image preview) ---------- */
@@ -269,6 +348,13 @@
             filter: brightness(0.8);
         }
 
+        .media.embed-player {
+            aspect-ratio: auto;
+            height: 192px;
+            background: transparent;
+            border-bottom: 0;
+        }
+
         .play {
             position: absolute;
             top: 50%;
@@ -299,13 +385,6 @@
             transform: translate(-50%, -50%) scale(1.1);
         }
 
-        .media.embed-player {
-            aspect-ratio: auto;
-            height: 192px;
-            background: transparent;
-            border-bottom: 0;
-        }
-
         .media-placeholder {
             position: absolute;
             inset: 0;
@@ -319,10 +398,69 @@
             background: linear-gradient(135deg, #1b1e27, #261a2c);
         }
 
+        /* ---------- ART (coming soon) ---------- */
+
+        .coming-soon {
+            max-width: 650px;
+            margin: 0 auto 35px;
+            text-align: center;
+            padding: 22px 25px;
+            border: 1px dashed #4a3355;
+            border-radius: 12px;
+            background: rgba(154, 76, 207, 0.06);
+        }
+
+        .coming-soon strong {
+            display: block;
+            color: #d3b3ec;
+            margin-bottom: 6px;
+        }
+
+        .coming-soon p {
+            color: #aeb4c0;
+            font-weight: normal;
+        }
+
+        .art-tile {
+            aspect-ratio: 4 / 3;
+            border: 2px dashed #3a2644;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #6f6578;
+            background: #171a23;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .art-tile .icon {
+            font-size: 1.8rem;
+        }
+
         /* ---------- SKILLS ---------- */
 
         #skills {
             background: #13161e;
+        }
+
+        .skill-groups {
+            max-width: 900px;
+            margin: 40px auto 0;
+            display: grid;
+            gap: 28px;
+        }
+
+        .skill-group h3 {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #9a4ccf;
+            margin-bottom: 12px;
+            text-align: center;
         }
 
         .skills {
@@ -340,6 +478,7 @@
             border-radius: 20px;
 
             color: #c5c9d2;
+            font-weight: normal;
         }
 
         /* ---------- CONTACT ---------- */
@@ -353,6 +492,11 @@
         .contact p {
             color: #aeb4c0;
             margin-bottom: 25px;
+            font-weight: normal;
+        }
+
+        .contact .buttons {
+            justify-content: center;
         }
 
         /* ---------- FOOTER ---------- */
@@ -365,6 +509,7 @@
             text-align: center;
 
             color: #777d89;
+            font-weight: normal;
         }
 
         /* ---------- MOBILE ---------- */
@@ -411,6 +556,11 @@
                 justify-content: center;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
     </style>
 </head>
 
@@ -447,13 +597,16 @@
 
             <div class="hero">
 
+                <p class="eyebrow">Games Developer · Musician · Sheffield</p>
+
                 <h1>
                     Hi, I'm <span>Henry Barnett</span>.
                 </h1>
 
                 <p>
-                    I'm a musician / developer / designer / student who enjoys
-                    building useful things, learning new technologies and making music.
+                    I'm a games development student at Confetti Institute of Creative Media,
+                    building games in Unreal Engine and Unity, and making music on the side.
+                    I'm currently looking for a placement opportunity.
                 </p>
 
                 <div class="buttons">
@@ -493,8 +646,9 @@
                 </p>
 
                 <p>
-                    I'm currently learning, experimenting with new ideas,
-                    and working on projects that allow me to improve my skills.
+                    I'm always learning and experimenting with new ideas, and I use
+                    each project to sharpen my skills, from gameplay programming
+                    in C++ to performance optimisation.
                 </p>
 
             </div>
@@ -510,6 +664,8 @@
         - YouTube video:  <div class="media" data-yt="VIDEO_ID" data-title="..."></div>
         - Image / site:   <div class="media" data-img="https://link-to-image.png" data-title="..."></div>
         - Nothing yet:    <div class="media"></div>  (shows a "coming soon" box)
+
+        TIP: add your role to a card, e.g. <span class="tag">Solo project</span> or <span class="tag">Programmer, team of 4</span>
     -->
 
     <section id="projects">
@@ -526,12 +682,13 @@
                     <div class="media" data-yt="jQuXqIH3Ny4" data-title="Kodama"></div>
                     <div class="project-body">
                         <h3>Kodama</h3>
+                        <div class="tags"><span class="tag">Unreal Engine</span><span class="tag">C++</span></div>
                         <p>
-                            A whimsical hybrid 3D/2D game.
-                            Platformer created with Unreal Engine (C++).
+                            A whimsical hybrid 3D/2D platformer
+                            created with Unreal Engine (C++).
                         </p>
                         <a href="https://www.youtube.com/watch?v=jQuXqIH3Ny4" target="_blank" rel="noopener">
-                            View Project →
+                            Watch on YouTube →
                         </a>
                     </div>
                 </div>
@@ -541,12 +698,13 @@
                     <div class="media" data-yt="MaG3widz5NA" data-title="Regeneration"></div>
                     <div class="project-body">
                         <h3>Regeneration</h3>
+                        <div class="tags"><span class="tag">Unreal Engine</span><span class="tag">C++</span></div>
                         <p>
-                            2D Platformer with boss fight minigame.
-                            Application created in Unreal Engine (C++).
+                            A 2D platformer with a boss fight minigame,
+                            created in Unreal Engine (C++).
                         </p>
                         <a href="https://youtu.be/MaG3widz5NA" target="_blank" rel="noopener">
-                            View Project →
+                            Watch on YouTube →
                         </a>
                     </div>
                 </div>
@@ -559,12 +717,13 @@
                          data-title="Password Script Hub"></div>
                     <div class="project-body">
                         <h3>Password Script Hub</h3>
+                        <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span></div>
                         <p>
-                            Application that generates and cypher shifts passwords.
-                            Coded in Unity (C#).
+                            An application that generates passwords and applies
+                            cipher shifts to them. Coded in Unity (C#).
                         </p>
                         <a href="https://github.com/nebb-sys/10-pieces" target="_blank" rel="noopener">
-                            View Project →
+                            View on GitHub →
                         </a>
                     </div>
                 </div>
@@ -573,15 +732,14 @@
                     <div class="media" data-yt="OTbxBwNoOBc" data-title="Tiny Bunker"></div>
                     <div class="project-body">
                         <h3>Tiny Bunker</h3>
+                        <div class="tags"><span class="tag">Unreal Engine</span><span class="tag">Environment</span></div>
                         <p>
-                            A project in Unreal Engine where we are given
-                            a certain amount of space to represent a certain theme,
-                            for this project I was able to get MikeJ from
-                            running with scissors to give me the go-ahead to use
-                            POSTAL assets in my project.
+                            A college brief in Unreal Engine: build a themed space
+                            within a strict size limit. I got permission from Mike J
+                            of Running With Scissors to use POSTAL assets in the project.
                         </p>
                         <a href="https://youtu.be/OTbxBwNoOBc" target="_blank" rel="noopener">
-                            View Project →
+                            Watch on YouTube →
                         </a>
                     </div>
                 </div>
@@ -590,15 +748,14 @@
                     <div class="media" data-yt="MhGlovT19wk" data-title="Covalency"></div>
                     <div class="project-body">
                         <h3>Covalency</h3>
+                        <div class="tags"><span class="tag">Unreal Engine</span><span class="tag">Educational</span></div>
                         <p>
-                            Another project in Unreal Engine,
-                            where we were instructed to make the base of
-                            what could be an educational, interactive
-                            game in order to help the new students at my college
-                            (Confetti Institute of Creative Media)
+                            The base of an educational, interactive game to help
+                            new students at Confetti Institute of Creative Media,
+                            built in Unreal Engine for a college brief.
                         </p>
                         <a href="https://youtu.be/MhGlovT19wk" target="_blank" rel="noopener">
-                            View Project →
+                            Watch on YouTube →
                         </a>
                     </div>
                 </div>
@@ -607,14 +764,13 @@
                     <div class="media" data-yt="iwPsRjZ5Vl0" data-title="Sycamore Stranger"></div>
                     <div class="project-body">
                         <h3>Sycamore Stranger</h3>
+                        <div class="tags"><span class="tag">Unreal Engine</span><span class="tag wip">Work in progress</span></div>
                         <p>
-                            Sycamore Stranger is a WIP project.
-                            Psychological horror game, designed to test
+                            A psychological horror game designed to test
                             your senses and challenge your brain.
-                            Coded in Unreal Engine.
                         </p>
                         <a href="https://www.youtube.com/watch?v=iwPsRjZ5Vl0" target="_blank" rel="noopener">
-                            View Project →
+                            Watch on YouTube →
                         </a>
                     </div>
                 </div>
@@ -645,12 +801,8 @@
                     <div class="project-body">
                         <h3>Flesh Meat Lice</h3>
                         <p>
-                            Brutal Slamming Death Metal Band
-                            Formed 2026 in Sheffield
+                            A brutal slamming death metal band, formed in Sheffield in 2026.
                         </p>
-                        <a href="https://www.youtube.com/watch?v=jQuXqIH3Ny4" target="_blank" rel="noopener">
-                            View Project →
-                        </a>
                     </div>
                 </div>
 
@@ -659,8 +811,9 @@
                     <div class="project-body">
                         <h3>Solo Projects</h3>
                         <p>
-                            Guitar, Keyboard, Synth, Vocals
+                            Guitar, keyboard, synth and vocals.
                         </p>
+                        <span class="badge">Uploads coming soon</span>
                     </div>
                 </div>
 
@@ -671,6 +824,7 @@
                         <p>
                             A collection of covers made by me.
                         </p>
+                        <span class="badge">Uploads coming soon</span>
                     </div>
                 </div>
 
@@ -690,34 +844,23 @@
                 My <span>Art</span>
             </h2>
 
+            <div class="coming-soon">
+                <strong>🎨 Gallery in progress</strong>
+                <p>I'm still putting my artwork together. New pieces will be added here as I finish them, so check back soon!</p>
+            </div>
+
+            <!--
+                WHEN YOU HAVE ART: replace each .art-tile below with
+                <div class="project">
+                    <div class="media" data-img="images/your-art.png" data-title="Title"></div>
+                    <div class="project-body"><h3>Title</h3><p>Short description</p></div>
+                </div>
+            -->
             <div class="projects">
 
-                <div class="project">
-                    <div class="media"></div>
-                    <div class="project-body">
-                        <h3>Placeholder</h3>
-                        <p>Placeholder</p>
-                        <a href="#art">View Project →</a>
-                    </div>
-                </div>
-
-                <div class="project">
-                    <div class="media"></div>
-                    <div class="project-body">
-                        <h3>Placeholder</h3>
-                        <p>Placeholder</p>
-                        <a href="#art">View Project →</a>
-                    </div>
-                </div>
-
-                <div class="project">
-                    <div class="media"></div>
-                    <div class="project-body">
-                        <h3>Placeholder</h3>
-                        <p>Placeholder</p>
-                        <a href="#art">View Project →</a>
-                    </div>
-                </div>
+                <div class="art-tile"><span class="icon">🖌️</span>New piece coming soon</div>
+                <div class="art-tile"><span class="icon">🖌️</span>New piece coming soon</div>
+                <div class="art-tile"><span class="icon">🖌️</span>New piece coming soon</div>
 
             </div>
 
@@ -736,28 +879,50 @@
                 My <span>Skills</span>
             </h2>
 
-            <div class="skills">
+            <div class="skill-groups">
 
-                <div class="skill">PS4/PS5 Devkits</div>
-                <div class="skill">C++</div>
-                <div class="skill">C#</div>
-                <div class="skill">Python</div>
-                <div class="skill">JavaScript</div>
-                <div class="skill">HTML/CSS</div>
-                <div class="skill">GitHub</div>
-                <div class="skill">Unreal Engine</div>
-                <div class="skill">Unity</div>
-                <div class="skill">Godot</div>
-                <div class="skill">Visual Studio Code</div>
-                <div class="skill">Autodesk MAYA</div>
-                <div class="skill">Photoshop</div>
-                <div class="skill">After Effects</div>
-                <div class="skill">Aseprite</div>
-                <div class="skill">Powershell</div>
-                <div class="skill">Performance Optimisation</div>
-                <div class="skill">Object Oriented Programming</div>
-                <div class="skill">Music Creation</div>
-                <div class="skill">Anti-AI</div>
+                <div class="skill-group">
+                    <h3>Programming</h3>
+                    <div class="skills">
+                        <div class="skill">C++</div>
+                        <div class="skill">C#</div>
+                        <div class="skill">Python</div>
+                        <div class="skill">JavaScript</div>
+                        <div class="skill">HTML/CSS</div>
+                        <div class="skill">PowerShell</div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Engines &amp; Platforms</h3>
+                    <div class="skills">
+                        <div class="skill">Unreal Engine</div>
+                        <div class="skill">Unity</div>
+                        <div class="skill">Godot</div>
+                        <div class="skill">PS4/PS5 Devkits</div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Tools &amp; Practices</h3>
+                    <div class="skills">
+                        <div class="skill">GitHub</div>
+                        <div class="skill">Visual Studio Code</div>
+                        <div class="skill">Performance Optimisation</div>
+                        <div class="skill">Object Oriented Programming</div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Art &amp; Audio</h3>
+                    <div class="skills">
+                        <div class="skill">Autodesk Maya</div>
+                        <div class="skill">Photoshop</div>
+                        <div class="skill">After Effects</div>
+                        <div class="skill">Aseprite</div>
+                        <div class="skill">Music Creation</div>
+                    </div>
+                </div>
 
             </div>
 
@@ -783,9 +948,20 @@
                     Feel free to contact me.
                 </p>
 
-                <a href="mailto:1nebbs2@gmail.com" class="button">
-                    Email Me
-                </a>
+                <div class="buttons">
+                    <a href="mailto:1nebbs2@gmail.com" class="button">
+                        Email Me
+                    </a>
+
+                    <a href="https://github.com/nebb-sys" class="button secondary" target="_blank" rel="noopener">
+                        GitHub
+                    </a>
+
+                    <!-- Add these when you're ready:
+                    <a href="cv.pdf" class="button secondary" target="_blank" rel="noopener">Download CV</a>
+                    <a href="https://www.linkedin.com/in/YOUR-NAME" class="button secondary" target="_blank" rel="noopener">LinkedIn</a>
+                    -->
+                </div>
 
             </div>
 
